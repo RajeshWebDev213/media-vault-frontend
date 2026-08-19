@@ -28,7 +28,7 @@ export default function Register() {
     setLoading(true);
 
     try {
-      const { data } = await api.post("/auth/signup", {
+      const { data } = await api.post("/api/auth/signup", {
         name: formData.name,
         email: formData.email,
         password: formData.password,
@@ -48,52 +48,53 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-6 relative overflow-hidden">
-      
-      {/* Background Glow */}
-      <div className="absolute w-72 h-72 bg-violet-600/30 blur-[120px] rounded-full top-20 left-20" />
-      <div className="absolute w-72 h-72 bg-blue-600/30 blur-[120px] rounded-full bottom-20 right-20" />
-
-      <div className="relative w-full max-w-md">
+    <div className="min-h-screen bg-[#F7F4EE] flex items-center justify-center px-4 py-16">
+      <div className="w-full max-w-sm">
 
         {/* Logo */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white">
-            Media
-            <span className="text-violet-500">
-              Vault
-            </span>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
+            Media<span className="text-[#7A263A]">Vault</span>
           </h1>
 
-          <p className="text-zinc-400 mt-2">
+          <p className="text-sm text-[#6B6862] mt-1.5">
             Create your account
           </p>
         </div>
 
-        {/* Card */}
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-8 shadow-2xl">
+        {/* Panel */}
+        <div className="bg-white border border-[#D9D5CC] rounded-[4px] p-8">
 
           <form
             className="space-y-5"
             onSubmit={handleSubmit(onSubmit)}
+            noValidate
           >
-
             {/* Name */}
             <div>
-              <label className="text-sm text-zinc-300 block mb-2">
-                Full Name
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-[#171717] mb-1.5"
+              >
+                Full name
               </label>
 
               <div className="relative">
                 <User
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
+                  size={16}
+                  strokeWidth={1.75}
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#96928A]"
                 />
 
                 <input
+                  id="name"
                   type="text"
-                  placeholder="Rajesh Podilapu"
-                  className="w-full bg-zinc-900/60 border border-zinc-800 rounded-xl py-3 pl-11 pr-4 text-white outline-none focus:border-violet-500 transition"
+                  placeholder="Full name"
+                  className={`w-full bg-white border rounded-[4px] py-2.5 pl-9 pr-3 text-sm text-[#171717] placeholder:text-[#96928A] outline-none transition-colors focus:ring-1 ${
+                    errors.name
+                      ? "border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20"
+                      : "border-[#D9D5CC] focus:border-[#171717] focus:ring-[#171717]/10"
+                  }`}
                   {...register("name", {
                     required: "Name is required",
                   })}
@@ -101,7 +102,7 @@ export default function Register() {
               </div>
 
               {errors.name && (
-                <p className="text-red-400 text-sm mt-1">
+                <p className="text-xs text-[#B42318] mt-1.5">
                   {errors.name.message}
                 </p>
               )}
@@ -109,34 +110,41 @@ export default function Register() {
 
             {/* Email */}
             <div>
-              <label className="text-sm text-zinc-300 block mb-2">
-                Email Address
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-[#171717] mb-1.5"
+              >
+                Email address
               </label>
 
               <div className="relative">
                 <Mail
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
+                  size={16}
+                  strokeWidth={1.75}
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#96928A]"
                 />
 
                 <input
+                  id="email"
                   type="email"
                   placeholder="you@example.com"
-                  className="w-full bg-zinc-900/60 border border-zinc-800 rounded-xl py-3 pl-11 pr-4 text-white outline-none focus:border-violet-500 transition"
+                  className={`w-full bg-white border rounded-[4px] py-2.5 pl-9 pr-3 text-sm text-[#171717] placeholder:text-[#96928A] outline-none transition-colors focus:ring-1 ${
+                    errors.email
+                      ? "border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20"
+                      : "border-[#D9D5CC] focus:border-[#171717] focus:ring-[#171717]/10"
+                  }`}
                   {...register("email", {
                     required: "Email is required",
                     pattern: {
-                      value:
-                        /^\S+@\S+\.\S+$/,
-                      message:
-                        "Invalid email format",
+                      value: /^\S+@\S+\.\S+$/,
+                      message: "Invalid email format",
                     },
                   })}
                 />
               </div>
 
               {errors.email && (
-                <p className="text-red-400 text-sm mt-1">
+                <p className="text-xs text-[#B42318] mt-1.5">
                   {errors.email.message}
                 </p>
               )}
@@ -144,27 +152,31 @@ export default function Register() {
 
             {/* Password */}
             <div>
-              <label className="text-sm text-zinc-300 block mb-2">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-[#171717] mb-1.5"
+              >
                 Password
               </label>
 
               <div className="relative">
                 <Lock
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
+                  size={16}
+                  strokeWidth={1.75}
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#96928A]"
                 />
 
                 <input
-                  type={
-                    showPassword
-                      ? "text"
-                      : "password"
-                  }
+                  id="password"
+                  type={showPassword ? "text" : "password"}
                   placeholder="Enter password"
-                  className="w-full bg-zinc-900/60 border border-zinc-800 rounded-xl py-3 pl-11 pr-12 text-white outline-none focus:border-violet-500 transition"
+                  className={`w-full bg-white border rounded-[4px] py-2.5 pl-9 pr-10 text-sm text-[#171717] placeholder:text-[#96928A] outline-none transition-colors focus:ring-1 ${
+                    errors.password
+                      ? "border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20"
+                      : "border-[#D9D5CC] focus:border-[#171717] focus:ring-[#171717]/10"
+                  }`}
                   {...register("password", {
-                    required:
-                      "Password is required",
+                    required: "Password is required",
                     minLength: {
                       value: 6,
                       message:
@@ -175,23 +187,20 @@ export default function Register() {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowPassword(
-                      !showPassword
-                    )
-                  }
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#96928A] hover:text-[#171717] transition-colors"
+                  tabIndex={-1}
                 >
                   {showPassword ? (
-                    <EyeOff size={18} />
+                    <EyeOff size={16} strokeWidth={1.75} />
                   ) : (
-                    <Eye size={18} />
+                    <Eye size={16} strokeWidth={1.75} />
                   )}
                 </button>
               </div>
 
               {errors.password && (
-                <p className="text-red-400 text-sm mt-1">
+                <p className="text-xs text-[#B42318] mt-1.5">
                   {errors.password.message}
                 </p>
               )}
@@ -199,40 +208,38 @@ export default function Register() {
 
             {/* API Error */}
             {errorMsg && (
-              <p className="text-red-400 text-center text-sm">
-                {errorMsg}
-              </p>
+              <div className="bg-[#B42318]/5 border border-[#B42318]/30 rounded-[4px] px-3 py-2.5">
+                <p className="text-sm text-[#B42318] text-center">
+                  {errorMsg}
+                </p>
+              </div>
             )}
 
             {/* Submit */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
+              className="w-full py-2.5 rounded-[4px] bg-[#171717] text-sm font-medium text-white transition-colors hover:bg-[#30302E] disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading
-                ? "Creating Account..."
-                : "Create Account"}
+              {loading ? "Creating account..." : "Create account"}
             </button>
           </form>
 
           {/* Divider */}
           <div className="my-6 flex items-center gap-3">
-            <div className="h-px bg-zinc-800 flex-1" />
-            <span className="text-zinc-500 text-sm">
-              OR
-            </span>
-            <div className="h-px bg-zinc-800 flex-1" />
+            <div className="h-px bg-[#D9D5CC] flex-1" />
+            <span className="text-xs text-[#96928A]">OR</span>
+            <div className="h-px bg-[#D9D5CC] flex-1" />
           </div>
 
           {/* Login */}
-          <p className="text-center text-zinc-400 text-sm">
+          <p className="text-center text-sm text-[#6B6862]">
             Already have an account?{" "}
             <Link
               to="/login"
-              className="text-violet-400 hover:text-violet-300"
+              className="font-medium text-[#7A263A] hover:text-[#5F1D2D] transition-colors"
             >
-              Sign In
+              Sign in
             </Link>
           </p>
         </div>

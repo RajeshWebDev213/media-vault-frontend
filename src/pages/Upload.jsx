@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { UploadCloud } from "lucide-react";
 import api from "../services/api";
 import { useNavigate } from "react-router-dom";
 
@@ -43,7 +44,7 @@ export default function Upload() {
         localStorage.getItem("token");
 
       const { data } = await api.post(
-        "/media/upload",
+        "/api/media/upload",
         formData,
         {
           headers: {
@@ -53,8 +54,6 @@ export default function Upload() {
           },
         }
       );
-
-      console.log(data);
 
       alert("Image uploaded successfully");
       navigate("/");
@@ -68,69 +67,111 @@ export default function Upload() {
         error.response?.data?.message ||
           "Upload failed"
       );
-      
-      console.log(error.response?.data?.message ||
-          "Upload failed");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-6">
-      <div className="w-full max-w-lg bg-white/5 border border-white/10 rounded-3xl p-8">
+    <div className="min-h-screen bg-[#F7F4EE] flex items-center justify-center px-4 py-16">
+      <div className="w-full max-w-sm">
 
-        <h1 className="text-3xl font-bold text-white text-center mb-6">
-          Upload Media
-        </h1>
+        {/* Heading */}
+        <div className="text-center mb-8">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#171717]">
+            Upload media
+          </h1>
 
-        <form
-          onSubmit={handleUpload}
-          className="space-y-5"
-        >
-          <input
-            type="text"
-            placeholder="Media Title"
-            value={title}
-            onChange={(e) =>
-              setTitle(e.target.value)
-            }
-            className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white"
-          />
+          <p className="text-sm text-[#6B6862] mt-1.5">
+            Add a new item to your collection
+          </p>
+        </div>
 
-          <input
-            type="number"
-            placeholder="Unlock Price"
-            value={unlockPrice}
-            onChange={(e) =>
-              setUnlockPrice(
-                e.target.value
-              )
-            }
-            className="w-full p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white"
-          />
+        {/* Panel */}
+        <div className="bg-white border border-[#D9D5CC] rounded-[4px] p-8">
 
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) =>
-              setImage(
-                e.target.files?.[0]
-              )
-            }
-            className="w-full text-white"
-          />
+          <form onSubmit={handleUpload} className="space-y-5" noValidate>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold"
-          >
-            {loading
-              ? "Uploading..."
-              : "Upload Image"}
-          </button>
-        </form>
+            {/* Title */}
+            <div>
+              <label
+                htmlFor="title"
+                className="block text-sm font-medium text-[#171717] mb-1.5"
+              >
+                Title
+              </label>
+
+              <input
+                id="title"
+                type="text"
+                placeholder="Media title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full bg-white border border-[#D9D5CC] rounded-[4px] py-2.5 px-3 text-sm text-[#171717] placeholder:text-[#96928A] outline-none transition-colors focus:border-[#171717] focus:ring-1 focus:ring-[#171717]/10"
+              />
+            </div>
+
+            {/* Unlock Price */}
+            <div>
+              <label
+                htmlFor="unlockPrice"
+                className="block text-sm font-medium text-[#171717] mb-1.5"
+              >
+                Unlock price
+              </label>
+
+              <input
+                id="unlockPrice"
+                type="number"
+                placeholder="e.g. 50"
+                value={unlockPrice}
+                onChange={(e) => setUnlockPrice(e.target.value)}
+                className="w-full bg-white border border-[#D9D5CC] rounded-[4px] py-2.5 px-3 text-sm text-[#171717] placeholder:text-[#96928A] outline-none transition-colors focus:border-[#171717] focus:ring-1 focus:ring-[#171717]/10"
+              />
+
+              <p className="text-xs text-[#96928A] mt-1.5">
+                Amount in coins required to unlock this media.
+              </p>
+            </div>
+
+            {/* Image */}
+            <div>
+              <label
+                htmlFor="image"
+                className="block text-sm font-medium text-[#171717] mb-1.5"
+              >
+                Image
+              </label>
+
+              <label
+                htmlFor="image"
+                className="flex flex-col items-center justify-center gap-2 border border-dashed border-[#D9D5CC] rounded-[4px] py-6 px-3 text-center cursor-pointer hover:border-[#BDB8AE] hover:bg-[#F0EDE6] transition-colors"
+              >
+                <UploadCloud size={20} strokeWidth={1.5} className="text-[#96928A]" />
+                <span className="text-sm text-[#6B6862]">
+                  {image ? image.name : "Click to select an image"}
+                </span>
+              </label>
+
+              <input
+                id="image"
+                type="file"
+                accept="image/*"
+                onChange={(e) => setImage(e.target.files?.[0])}
+                className="hidden"
+              />
+            </div>
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-2.5 rounded-[4px] bg-[#171717] text-sm font-medium text-white transition-colors hover:bg-[#30302E] disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? "Uploading..." : "Upload image"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );
