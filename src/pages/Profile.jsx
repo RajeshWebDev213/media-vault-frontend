@@ -16,7 +16,7 @@ export default function Profile() {
           localStorage.getItem("token");
 
         const { data } = await api.get(
-          "/auth/profile",
+          "/api/auth/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -35,71 +35,72 @@ export default function Profile() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex items-center justify-center text-white">
-        Loading Profile...
+      <div className="min-h-screen bg-[#F7F4EE] flex items-center justify-center text-[#6B6862] text-sm">
+        Loading profile...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white p-6">
+    <div className="min-h-screen bg-[#F7F4EE] text-[#171717] p-6">
       <div className="max-w-4xl mx-auto">
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+        <div className="bg-white border border-[#D9D5CC] rounded-[4px] p-8">
 
           {/* Profile Header */}
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center pb-8 border-b border-[#D9D5CC]">
 
-            <div className="w-24 h-24 rounded-full bg-gradient-to-r from-violet-600 to-blue-600 flex items-center justify-center text-3xl font-bold">
+            <div className="w-20 h-20 rounded-full bg-[#171717] flex items-center justify-center text-2xl font-medium text-white">
               {user.name
                 ? user.name.charAt(0).toUpperCase()
                 : "U"}
             </div>
 
-            <h1 className="text-3xl font-bold mt-4">
+            <h1 className="text-xl font-semibold mt-4 text-[#171717]">
               {user.name}
             </h1>
 
-            <p className="text-zinc-400 mt-2">
+            <p className="text-[#6B6862] mt-1 text-sm">
               {user.email}
             </p>
           </div>
 
           {/* Cards */}
-          <div className="grid md:grid-cols-3 gap-5 mt-10">
+          <div className="grid md:grid-cols-3 gap-4 mt-8">
 
-            <div className="bg-zinc-800 rounded-2xl p-5">
-              <div className="flex items-center gap-3">
-                <User size={20} />
+            <div className="border border-[#D9D5CC] rounded-[4px] p-5">
+              <div className="flex items-center gap-2.5 text-[#6B6862] text-sm">
+                <User size={16} strokeWidth={1.75} />
                 <span>Account Status</span>
               </div>
 
-              <h2 className="text-2xl font-bold mt-4 text-green-400">
+              <h2 className="text-xl font-medium mt-3 text-[#276749]">
                 Active
               </h2>
             </div>
 
-            <div className="bg-zinc-800 rounded-2xl p-5">
-              <div className="flex items-center gap-3">
-                <Mail size={20} />
+            <div className="border border-[#D9D5CC] rounded-[4px] p-5">
+              <div className="flex items-center gap-2.5 text-[#6B6862] text-sm">
+                <Mail size={16} strokeWidth={1.75} />
                 <span>Email</span>
               </div>
 
-              <h2 className="text-sm mt-4 break-all">
+              <h2 className="text-sm mt-3 break-all text-[#171717]">
                 {user.email}
               </h2>
             </div>
 
-            <div className="bg-zinc-800 rounded-2xl p-5">
-              <div className="flex items-center gap-3">
+            <div className="border border-[#D9D5CC] rounded-[4px] p-5">
+              <div className="flex items-center gap-2.5 text-[#6B6862] text-sm">
                 <Coins
-                  size={20}
-                  className="text-yellow-400"
+                  size={16}
+                  strokeWidth={1.75}
+                  className="text-[#7A263A]"
                 />
                 <span>Available Coins</span>
               </div>
 
-              <h2 className="text-3xl font-bold mt-4 text-yellow-400">
+              <h2 className="text-xl font-medium mt-3 text-[#7A263A]">
                 {user.coins}
               </h2>
             </div>
@@ -107,31 +108,31 @@ export default function Profile() {
           </div>
 
           {/* User Info */}
-          <div className="mt-8 bg-zinc-800 rounded-2xl p-6">
-            <h2 className="text-xl font-semibold mb-4">
+          <div className="mt-6 border border-[#D9D5CC] rounded-[4px] p-6">
+            <h2 className="text-base font-medium mb-4 text-[#171717]">
               User Information
             </h2>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5 text-sm">
               <p>
-                <span className="text-zinc-400">
+                <span className="text-[#6B6862]">
                   Name:
                 </span>{" "}
-                {user.name}
+                <span className="text-[#171717]">{user.name}</span>
               </p>
 
               <p>
-                <span className="text-zinc-400">
+                <span className="text-[#6B6862]">
                   Email:
                 </span>{" "}
-                {user.email}
+                <span className="text-[#171717]">{user.email}</span>
               </p>
 
               <p>
-                <span className="text-zinc-400">
+                <span className="text-[#6B6862]">
                   Coins:
                 </span>{" "}
-                {user.coins}
+                <span className="text-[#171717]">{user.coins}</span>
               </p>
             </div>
           </div>

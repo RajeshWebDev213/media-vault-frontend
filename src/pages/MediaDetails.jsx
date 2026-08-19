@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { Coins } from "lucide-react";
 import api from "../services/api";
 
 export default function MediaDetails() {
@@ -14,7 +15,7 @@ export default function MediaDetails() {
   const fetchMedia = async () => {
     try {
       const { data } =
-        await api.get(`/media/${id}`);
+        await api.get(`/api/media/${id}`);
 
       setMedia(data);
     } catch (error) {
@@ -24,28 +25,31 @@ export default function MediaDetails() {
 
   if (!media)
     return (
-      <div className="text-white">
+      <div className="min-h-screen bg-[#F7F4EE] flex items-center justify-center text-[#6B6862] text-sm">
         Loading...
       </div>
     );
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white p-8">
+    <div className="min-h-screen bg-[#F7F4EE] text-[#171717] p-6 md:p-10">
       <div className="max-w-4xl mx-auto">
 
-        <img
-          src={`http://localhost:5000/uploads/${media.original_url.split("\\").pop()}`}
-          alt={media.title}
-          className="w-full rounded-3xl"
-        />
+        <div className="border border-[#D9D5CC] rounded-[4px] overflow-hidden bg-white">
+          <img
+            src={`http://localhost:5000/uploads/${media.original_url.split("\\").pop()}`}
+            alt={media.title}
+            className="w-full object-cover"
+          />
+        </div>
 
-        <h1 className="text-4xl font-bold mt-6">
+        <h1 className="text-2xl font-semibold mt-6 text-[#171717]">
           {media.title}
         </h1>
 
-        <p className="text-violet-400 mt-3">
+        <div className="flex items-center gap-2 text-[#7A263A] mt-3 text-sm font-medium">
+          <Coins size={16} strokeWidth={1.75} />
           {media.unlocked_price} Coins
-        </p>
+        </div>
       </div>
     </div>
   );

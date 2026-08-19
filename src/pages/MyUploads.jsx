@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ImageOff, Coins } from "lucide-react";
 import api from "../services/api";
 
 export default function MyUploads() {
@@ -14,7 +15,7 @@ export default function MyUploads() {
       const token = localStorage.getItem("token");
 
       const { data } = await api.get(
-        "/media/my-uploads",
+        "/api/media/my-uploads",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -31,72 +32,74 @@ export default function MyUploads() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 px-6 py-10 relative overflow-hidden">
-      
-      {/* Background Glow */}
-      <div className="absolute w-72 h-72 bg-violet-600/20 blur-[120px] rounded-full top-10 left-10" />
-      <div className="absolute w-72 h-72 bg-blue-600/20 blur-[120px] rounded-full bottom-10 right-10" />
+    <div className="min-h-screen bg-[#F7F4EE] px-6 py-10">
 
-      <div className="relative max-w-7xl mx-auto">
-        
+      <div className="max-w-7xl mx-auto">
+
         {/* Heading */}
-        <div className="mb-10">
-          <h1 className="text-4xl font-bold text-white">
+        <div className="mb-8 pb-6 border-b border-[#D9D5CC]">
+          <h1 className="text-2xl font-semibold text-[#171717]">
             My Uploads
           </h1>
 
-          <p className="text-zinc-400 mt-2">
+          <p className="text-[#6B6862] mt-1.5 text-sm">
             Manage and view all your uploaded media.
           </p>
         </div>
 
         {/* Loading */}
         {loading ? (
-          <div className="text-center text-zinc-400">
+          <div className="text-center text-[#6B6862] text-sm py-10">
             Loading uploads...
           </div>
         ) : uploads.length === 0 ? (
-          <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-10 text-center">
-            <h2 className="text-white text-xl font-semibold">
+          <div className="border border-[#D9D5CC] rounded-[4px] bg-white p-10 text-center">
+            <ImageOff
+              size={28}
+              strokeWidth={1.5}
+              className="mx-auto text-[#96928A] mb-3"
+            />
+            <h2 className="text-[#171717] text-base font-medium">
               No uploads found
             </h2>
 
-            <p className="text-zinc-400 mt-2">
+            <p className="text-[#6B6862] mt-1.5 text-sm">
               Upload your first image to get started.
             </p>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {uploads.map((item) => (
-            
-            
+
+
               <div
                 key={item.id}
-                className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-xl hover:border-violet-500 transition"
+                className="bg-white border border-[#D9D5CC] rounded-[4px] overflow-hidden hover:border-[#BDB8AE] transition-colors"
               >
-              <img
-  src={`http://localhost:5000/uploads/${item.original_url.split("\\").pop()}`}
-  alt={item.title}
-  className="w-full h-56 object-cover"
-/>
+                <img
+                  src={`http://localhost:5000/uploads/${item.original_url.split("\\").pop()}`}
+                  alt={item.title}
+                  className="w-full h-56 object-cover bg-[#F0EDE6]"
+                />
 
                 <div className="p-5">
-                  <h2 className="text-white text-lg font-semibold">
+                  <h2 className="text-[#171717] text-base font-medium">
                     {item.title}
                   </h2>
 
-                  <div className="flex items-center justify-between mt-4">
-                    <span className="text-violet-400 font-medium">
+                  <div className="flex items-center justify-between mt-3">
+                    <span className="flex items-center gap-1.5 text-[#7A263A] text-sm font-medium">
+                      <Coins size={14} strokeWidth={1.75} />
                       {item.unlocked_price} Coins
                     </span>
 
-                    <span className="text-zinc-500 text-sm">
+                    <span className="text-[#96928A] text-sm">
                       #{item.id}
                     </span>
                   </div>
                 </div>
               </div>
-))}
+            ))}
           </div>
         )}
       </div>
